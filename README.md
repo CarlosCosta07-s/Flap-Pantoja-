@@ -19,11 +19,11 @@ Ainda não são pacotes nativos de loja: não há APK Android nem IPA iOS nesta 
 
 ## História e personagens
 
-O Presidente Molusco quer confiscar o açaí e substituí-lo por mingau sem açúcar. O Pastor Trovão orienta Pantoja na travessia até Belém. No Ver-o-Peso, o Barão da Punhetas revela sua identidade: Alex Punhetas, fiscal de franja e inimigo declarado dos pentes. Seus ataques são feitos de espuma e tufos de cabelo. A derrota termina com uma explosão exagerada e um efeito cômico de peido.
+O Presidente Molusco quer confiscar o açaí e substituí-lo por mingau sem açúcar. O Pastor Trovão orienta Pantoja na travessia até Belém. No Ver-o-Peso, o Barão da Punhetas revela sua identidade: Alex Punhetas, fiscal de franja e inimigo declarado dos pentes. Seus ataques incluem bolas e paredes de espuma, tufos de cabelo e um jato cartunesco de espuma branca, com aviso visual antes do disparo. A derrota termina com uma explosão exagerada e um efeito cômico de peido.
 
 ## Música e efeitos
 
-A luta do chefe está preparada para carregar uma gravação local em `assets/audio/boss-theme.ogg`. O título indicado para a faixa é **“Você Não Sabe o Que Pode Fazer Um Negro”**, associado a um canto tradicional de capoeira angola. O arquivo de áudio não foi incluído porque a busca não confirmou qual gravação específica você quer e os direitos de cada gravação podem ser diferentes. Coloque nessa pasta apenas um áudio que você tenha autorização para usar. Sem o arquivo, o jogo toca uma trilha sintetizada original de reserva.
+A luta do chefe está preparada para carregar uma gravação local em `assets/audio/boss-theme.ogg`. A referência musical identificada é o corrido de capoeira **“Vieram Três Pra Bater No Negro”**; a frase que você indicou aparece no refrão e também é usada como título em algumas publicações. Há versões e gravações diferentes, por isso o arquivo de áudio não foi incluído. Coloque nessa pasta apenas uma gravação que você tenha autorização para distribuir. Sem o arquivo, o jogo toca uma trilha sintetizada original de reserva.
 
 Os efeitos atuais são gerados pelo próprio jogo com Web Audio, incluindo o som cômico da explosão final. Não foram incorporados arquivos de som aleatórios sem licença.
 
