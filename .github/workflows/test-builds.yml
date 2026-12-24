@@ -1,0 +1,70 @@
+name: Test builds and publish web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android platform
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Bundle the current web game into the app
+        shell: bash
+        run: |
+          mkdir -p app/src/main/assets app/src/main/res/drawable-nodpi
+          cp index.html manifest.webmanifest icon.svg app-icon.png app/src/main/assets/
+          cp app-icon.png app/src/main/res/drawable-nodpi/app_icon.png
+      - name: Assemble debug APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Upload APK for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: Flap-Pantoja-Android-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-web:
+    name: Publish web/PWA
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Enable and configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload web game
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy web game
+        id: deployment
+        uses: actions/deploy-pages@v4
