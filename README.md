@@ -10,11 +10,11 @@ Ainda não são pacotes nativos de loja: não há APK Android nem IPA iOS nesta 
 
 ## Como jogar
 
-- **Computador:** `Espaço`, `W`, `↑` ou clique para bater asas em qualquer fase; `P` ou `Esc` pausa/retoma; `F` ou `Enter` dispara durante o chefe. `M` ativa/desativa o som.
-- **Celular:** toque em qualquer lugar da tela para bater asas. O único botão de ação é **ATIRAR**, que aparece no chefe somente quando há munição; o botão **Ⅱ** pausa e retoma.
+- **Computador:** `Espaço`, `W`, `↑` ou clique para bater as orelhas; `F` ou `Enter` dispara em qualquer fase quando há cargas; `P` ou `Esc` pausa/retoma; `M` ativa/desativa a música e os efeitos.
+- **Celular:** toque em qualquer lugar para voar. O botão **ATIRAR** aparece em qualquer fase enquanto houver munição; o botão **Ⅱ** pausa e retoma.
 - Na primeira fase, toque perto dos alvos cor-de-rosa para dar tapas.
-- Colete folhas de jambu para receber quatro cargas. O chefe exige disparos manuais; não existe disparo automático.
-- No chefe, o Raio de Jambu é o único ataque do jogador. O botão **ATIRAR** só aparece quando há munição; sem cargas, ele desaparece e os toques continuam fazendo Pantoja bater asas. A movimentação permanece idêntica à do Flappy Bird: gravidade contínua e impulso para cima a cada toque. Pantoja usa as orelhas como hélices graças à bênção do Pastor Tupirani; não usa asas nem controla a direção horizontal. O medidor de jambu é apenas um indicador visual, não um botão.
+- Colete folhas de jambu para receber quatro cargas. Os disparos são manuais e podem atingir pássaros e mangas durante as fases, além do chefe; não existe disparo automático.
+- O botão **ATIRAR** só aparece quando há munição; sem cargas, ele desaparece e os toques continuam fazendo Pantoja voar. A movimentação permanece idêntica à do Flappy Bird: gravidade contínua e impulso para cima a cada toque. Pantoja usa as orelhas como hélices graças à bênção do Pastor Tupirani; não usa asas nem controla a direção horizontal. O medidor de jambu é apenas um indicador visual, não um botão.
 - `X` ativa a Tremedeira de Jambu na fase de voo quando a barra estiver cheia.
 
 ## História e personagens
@@ -23,7 +23,7 @@ O Presidente Molusco quer confiscar o açaí e substituí-lo por mingau sem aç�
 
 ## Música e efeitos
 
-A luta do chefe está preparada para carregar uma gravação local em `assets/audio/boss-theme.ogg`. A referência musical identificada é o corrido de capoeira **“Vieram Três Pra Bater No Negro”**; a frase que você indicou aparece no refrão e também é usada como título em algumas publicações. Há versões e gravações diferentes, por isso o arquivo de áudio não foi incluído. Coloque nessa pasta apenas uma gravação que você tenha autorização para distribuir. Sem o arquivo, o jogo toca uma trilha sintetizada original de reserva.
+A trilha de fundo é gerada pelo próprio jogo com Web Audio e toca durante as fases e a luta contra o chefe. A composição é original e instrumental, com batida inspirada em elementos do carimbó, da guitarrada e do tecnobrega: percussão eletrônica, baixo sincopado e frase melódica sintetizada. Não depende de faixas externas.
 
 Os efeitos atuais são gerados pelo próprio jogo com Web Audio, incluindo o som cômico da explosão final. Não foram incorporados arquivos de som aleatórios sem licença.
 
@@ -47,7 +47,7 @@ Abra `index.html` em um navegador moderno para testar localmente. Para instalar 
 - `manifest.webmanifest` — metadados de instalação PWA.
 - `sw.js` — cache offline básico.
 - `icon.svg` e `app-icon.png` — ícones.
-- `assets/audio/README.md` — instruções para adicionar a faixa autorizada do chefe.
+- A música é sintetizada em `index.html`; não precisa baixar faixas externas.
 
 ## Observações
 
