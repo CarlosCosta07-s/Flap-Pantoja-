@@ -20,7 +20,9 @@ function draw(){
   if(state==='dead'){g.fillStyle='#1c120ccc';g.fillRect(0,0,W,H);card(H*.16,H*.6);txt('LEVOU O FARELO!',W/2,H*.16+44,28,RED);stage==='boss'?baron(W/2,H*.42,1.1):molusco(W/2,H*.42,1.6);txt(stage==='boss'?'"Vai limpar essa boca!"':'"O açaí é meu, parente!"',W/2,H*.62,22,INK,'Chewy',false);txt('toca pra tentar de novo',W/2,H*.7,19,TEAL,'Chewy',false)}
  }
  fx.forEach(q=>el(q.x,q.y,q.r,q.r,q.col,0,2));pops.forEach(q=>txt(q.s,q.x,q.y,24,q.col));
+ if(state==='paused'){g.fillStyle='#1c120cdd';g.fillRect(0,0,W,H);card(H*.31,156);txt('PAUSADO',W/2,H*.31+38,32,RED);txt('toque para continuar',W/2,H*.31+82,20,INK,'Chewy',false);txt('P ou Esc também retoma',W/2,H*.31+116,16,TEAL,'Chewy',false)}
  g.restore();
+ if(state==='fly'||state==='boss'||state==='paused'){el(W-82,68,17,17,'#1c120caa',0,2);txt(state==='paused'?'▶':'Ⅱ',W-82,68,17,CR,'Chewy',false)}
  txt(mute?'sem som':'som',W-30,state===stage||state==='ready'?68:22,13,CR,'Chewy');
  for(let i=0;i<60;i++){g.fillStyle=i%2?'#1c120c55':'#fff5d955';g.fillRect(Math.random()*W,Math.random()*H,1.6,1.6)}
  if(Math.random()<.08){g.fillStyle='#1c120c55';g.fillRect(Math.random()*W,0,1,H)}
