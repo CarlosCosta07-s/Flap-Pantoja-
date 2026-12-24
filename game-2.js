@@ -6,6 +6,7 @@ function flySpawn(){const k=Math.random(),n=Math.floor(prog*40);
  else{for(let i=0;i<3;i++)add({k:'mango',x:60+Math.random()*260+i*40,y:-30-i*90,vx:-60,vy:150,pink:i===1});spawn=1.4}}
 function onBaron(x,y,r){const k=boss.ph===1?1.9:1.75,hit=(dx,dy,rr_)=>Math.hypot(x-(boss.x+dx*k),y-(boss.y+dy*k))<rr_*k+r;return hit(0,-30,25)||hit(0,32,23)||(boss.ph===2&&(hit(-26,80,24)||hit(26,80,24)))}
 function update(dt){
+ if(state==='paused')return;
  t+=dt;iris=Math.max(0,iris-dt);shake=Math.max(0,shake-dt);
  if(state==='talk')chars=Math.min(lines[li][1].length,chars+dt*55);
  for(const q of fx){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=420*dt;q.l-=dt}fx=fx.filter(q=>q.l>0);
