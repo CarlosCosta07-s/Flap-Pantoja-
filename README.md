@@ -10,8 +10,8 @@ Ainda não são pacotes nativos de loja: não há APK Android nem IPA iOS nesta 
 
 ## Como jogar
 
-- **Computador:** Espaço ou clique para voar; durante o chefe, `F` ou `Enter` dispara o Raio de Jambu.
-- **Celular:** toque na área de jogo para voar; toque no botão verde **RAIO** durante o chefe para disparar.
+- **Computador:** `Espaço`, `W`, `↑` ou clique para voar; `P` ou `Esc` pausa/retoma; durante o chefe, `F` ou `Enter` dispara o Raio de Jambu.
+- **Celular:** toque na área de jogo para voar; use o botão **Ⅱ** para pausar e toque novamente para retomar; toque no botão verde **RAIO** durante o chefe para disparar.
 - Na primeira fase, toque perto dos alvos cor-de-rosa para dar tapas.
 - Colete folhas de jambu para receber quatro cargas. O chefe exige disparos manuais; não existe disparo automático.
 - No chefe, o Raio de Jambu é o único ataque do jogador. As folhas aparecem na fase de voo e durante a luta.
