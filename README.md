@@ -9,7 +9,7 @@ Um jogo arcade paraense ambientado entre Ananindeua e Belém. A identidade visua
 - **ATIRAR:** use o botão na tela ou `F` / `Enter`. Cada disparo gasta uma unidade de munição.
 - **Tremedeira de Jambu:** `X` quando a barra de jambu estiver cheia.
 - **Som:** toque no indicador no canto superior direito.
-- **Pausar / retomar:** botão `Ⅱ` na tela, quando disponível.
+- **Pausar / retomar:** botão `Ⅱ` no canto superior do jogo, ou `P` / `Esc` no teclado.
 
 A movimentação principal continua no estilo Flappy Bird: o toque dá impulso para cima e a gravidade puxa Pantoja para baixo. A bênção do Pastor Júnior Trovão permite que ele voe batendo as orelhas.
 
