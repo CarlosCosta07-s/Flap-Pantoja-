@@ -10,11 +10,11 @@ Ainda não são pacotes nativos de loja: não há APK Android nem IPA iOS nesta 
 
 ## Como jogar
 
-- **Computador:** `Espaço`, `W`, `↑` ou clique para bater asas tanto na fase de voo quanto no chefe; `P` ou `Esc` pausa/retoma; durante o chefe, `F` ou `Enter` dispara o Raio de Jambu.
-- **Celular:** durante o voo e o chefe, toque em qualquer ponto fora do botão **RAIO** para bater asas; somente o botão **RAIO** dispara. O botão **Ⅱ** pausa e retoma.
+- **Computador:** `Espaço`, `W`, `↑` ou clique para bater asas em qualquer fase; `P` ou `Esc` pausa/retoma; `F` ou `Enter` dispara durante o chefe. `M` ativa/desativa o som.
+- **Celular:** toque em qualquer lugar da tela para bater asas. O único botão de ação é **ATIRAR**, que aparece no chefe somente quando há munição; o botão **Ⅱ** pausa e retoma.
 - Na primeira fase, toque perto dos alvos cor-de-rosa para dar tapas.
 - Colete folhas de jambu para receber quatro cargas. O chefe exige disparos manuais; não existe disparo automático.
-- No chefe, o Raio de Jambu é o único ataque do jogador. As folhas aparecem na fase de voo e durante a luta. A movimentação do Pantoja permanece vertical e idêntica à do Flappy Bird: gravidade contínua e impulso para cima a cada toque/pressionamento; não existe direção horizontal. No celular, apenas o botão RAIO dispara; todos os outros toques fazem o personagem bater asas.
+- No chefe, o Raio de Jambu é o único ataque do jogador. O botão **ATIRAR** só aparece quando há munição; sem cargas, ele desaparece e os toques continuam fazendo Pantoja bater asas. A movimentação permanece idêntica à do Flappy Bird: gravidade contínua, impulso para cima a cada toque e nenhuma direção horizontal. O medidor de jambu é apenas um indicador visual, não um botão.
 - `X` ativa a Tremedeira de Jambu na fase de voo quando a barra estiver cheia.
 
 ## História e personagens
