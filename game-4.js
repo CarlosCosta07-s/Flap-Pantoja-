@@ -31,7 +31,7 @@ function baron(x,y,s,form){g.save();g.translate(x,y);g.scale(s,s);g.translate(0,
  if(mad){ /* tanque porta-guardanapo */
   for(let i=-2;i<=2;i++)path([i*17-9,74, i*19-16,52+Math.sin(t*8+i)*4,i*20,50, i*19+16,54,i*17+9,74],'#fffaf0',2.5);
   path([-58,70, 0,60,58,70, 66,112,56,118, 0,124,-56,118, -66,112,-58,70],'#2b2b31');hose(-44,74,0,68,44,74,4);g.strokeStyle='#777d8a';g.stroke();
-  eyes(20,88,9,'',-3);path([-30,103, 0,98,30,103, 20,117,0,117, -20,117,-30,103],'#7d1f1a',3);for(let i=-2;i<=2;i++)path([i*10-5,102, i*10,101,i*10+5,102, i*10+2,108,i*10,111,i*10-2,108,i*10-5,102],'#fffaf0',1.5);
+  eyes(20,88,9,'',-3);path([-30,103, 0,98,30,103, 20,117,0,117, -20,117,-30,103],'#7d1f1a',3);for(let i=-2;i<=2;i++)path([i*10-5,102, i*10,101,i*10+5,102, i*10+2,108,i*10,111, i*10-2,108,i*10-5,102],'#fffaf0',1.5);
   for(const d of[-1,0,1]){const wx=d*44;el(wx,124,15,15,'#4a3a32');for(let k=0;k<4;k++){const a=t*7+k*1.571;hose(wx,124,wx+Math.cos(a)*6,124+Math.sin(a)*6,wx+Math.cos(a)*12,124+Math.sin(a)*12,3)}el(wx,124,4,4,GOLD,0,2)}
   el(38,-44,5,9,'#9fd4e8',.4,2)}
  g.restore()}
