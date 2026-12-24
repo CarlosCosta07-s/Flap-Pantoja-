@@ -8,7 +8,8 @@ Um jogo arcade paraense ambientado entre Ananindeua e Belém. A identidade visua
 - **Tapa:** encoste nos alvos cor-de-rosa; a área de acerto é intencionalmente generosa.
 - **ATIRAR:** use o botão na tela ou `F` / `Enter`. Cada disparo gasta uma unidade de munição.
 - **Tremedeira de Jambu:** `X` quando a barra de jambu estiver cheia.
-- **Pausar / retomar:** botão `Ⅱ` na tela. O controle de som fica no canto superior direito.
+- **Som:** toque no indicador no canto superior direito.
+- **Pausar / retomar:** botão `Ⅱ` na tela, quando disponível.
 
 A movimentação principal continua no estilo Flappy Bird: o toque dá impulso para cima e a gravidade puxa Pantoja para baixo. A bênção do Pastor Júnior Trovão permite que ele voe batendo as orelhas.
 
@@ -24,7 +25,7 @@ A trilha das fases e a vinheta de transição são instrumentais originais, sint
 
 ## Web e celular (PWA)
 
-O mesmo projeto funciona em navegadores modernos de computador e celular. O `manifest.webmanifest` descreve a instalação e o `sw.js` mantém os arquivos principais em cache para abrir novamente sem conexão depois da primeira visita bem-sucedida.
+O mesmo projeto funciona em navegadores modernos de computador e celular. O `manifest.webmanifest` descreve a instalação e o `sw.js` mantém a página, os seis módulos de jogo e os ícones em cache depois da primeira visita bem-sucedida.
 
 - **Android:** abra o site publicado em HTTPS no Chrome e use **Instalar app** ou **Adicionar à tela inicial**.
 - **iPhone:** abra o site em HTTPS no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
@@ -38,7 +39,10 @@ O repositório está preparado para hospedagem estática. Para gerar o endereço
 
 ## Arquivos
 
-- `index.html` — jogo, arte e lógica principal.
+- `index.html` — entrada responsiva e links dos módulos.
+- `game-1.js` a `game-6.js` — lógica, controles, personagens, cenários e renderização do jogo. Os arquivos são carregados em ordem.
 - `manifest.webmanifest` — metadados da instalação PWA.
 - `sw.js` — cache offline e atualização da versão em cache.
 - `icon.svg` e `app-icon.png` — ícones do aplicativo.
+
+**Regra de arte:** não redesenhar nem alterar a identidade visual. A referência visual base é o HTML fornecido pelo criador; futuras mudanças devem preservar o desenho e acrescentar apenas mecânicas ou compatibilidade.
