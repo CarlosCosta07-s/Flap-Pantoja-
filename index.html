@@ -19,25 +19,19 @@ html,body{width:100%;height:100%;height:100dvh;margin:0;background:var(--bg);col
 body{display:flex;justify-content:center;align-items:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box;touch-action:manipulation}
 canvas{display:block;max-width:100vw;max-height:100dvh;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:14px}
 </style>
-<canvas id="c" aria-label="Flap Pantoja. Toque para voar e use o botão Raio no chefe."></canvas>
+<canvas id="c" aria-label="Flap Pantoja. Toque para voar e use ATIRAR quando houver munição."></canvas>
 <script>
 const c=document.getElementById('c'),g=c.getContext('2d'),W=360,INK='#1c120c',CR='#f4e4bc',RED='#b8432f',TEAL='#3f7f77',GOLD='#e0a526',PINK='#ff6fae';let H=640;
 function fit(){const vw=(document.body.clientWidth||innerWidth)-32,vh=document.body.clientHeight||innerHeight;H=Math.max(560,Math.min(780,W*vh/vw));const s=Math.min(vw/W,vh/H),d=Math.min(2,devicePixelRatio||1);c.style.width=W*s+'px';c.style.height=H*s+'px';c.width=W*s*d;c.height=H*s*d;g.setTransform(s*d,0,0,s*d,0,0)}
 addEventListener('resize',fit);fit();
 let flapT=-9,throwT=-9,mood_='';
-let ac,mute=false,mt=0,note=0;
+let ac,mute=false,mt=0,musicStep=0,noiseBuffer=null;
 function tone(f,d,type='square',to,vol=.05){if(mute||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);v.gain.setValueAtTime(vol,n);v.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(v).connect(ac.destination);o.start(n);o.stop(n+d)}
-const BASS=[98,147,123,147,110,165,139,165],MEL=[392,0,494,587,0,523,440,0,370,440,0,523,494,0,392,0];
-const BOSS_THEME_TITLE='Vieram Três Pra Bater No Negro';
-const BOSS_THEME_CHORUS='Você não sabe o que pode fazer o negro';
-const bossTheme=new Audio('assets/audio/boss-theme.ogg');bossTheme.loop=true;bossTheme.volume=.42;bossTheme.preload='none';let bossThemeReady=false;
-bossTheme.addEventListener('canplay',()=>bossThemeReady=true);bossTheme.addEventListener('error',()=>bossThemeReady=false);
-function music(dt){
- if(state==='boss'&&bossThemeReady){if(bossTheme.paused)bossTheme.play().catch(()=>{});return}
- if(!['fly','boss'].includes(state)){if(!bossTheme.paused)bossTheme.pause();return}
- if(state!=='boss'&&!bossTheme.paused)bossTheme.pause();
- mt-=dt;if(mt<0){mt=state==='boss'?.16:.2;tone(BASS[(note>>1)%8],.12,'triangle',0,note%2?.02:.07);if(MEL[note%16])tone(MEL[note%16],.1,'square',0,.018);note++}
-}
+function shaker(vol=.022){if(mute||!ac)return;if(!noiseBuffer){noiseBuffer=ac.createBuffer(1,Math.floor(ac.sampleRate*.06),ac.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1}const now=ac.currentTime,src=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();src.buffer=noiseBuffer;filter.type='highpass';filter.frequency.value=4200;gain.gain.setValueAtTime(vol,now);gain.gain.exponentialRampToValueAtTime(.001,now+.055);src.connect(filter).connect(gain).connect(ac.destination);src.start(now);src.stop(now+.06)}
+const PARA_BASS=[73.42,0,0,110,0,98,0,110,82.41,0,0,123.47,0,110,0,98];
+const GUITARRADA_RIFF=[293.66,0,349.23,392,0,440,392,0,329.63,0,392,440,0,392,349.23,0];
+function playParaBeat(){const step=musicStep%16,bar=(musicStep>>4)%4,bass=PARA_BASS[step],lead=GUITARRADA_RIFF[(step+(bar%2?2:0))%16];if(step===0||step===8||(step===11&&bar%2===1))tone(92,.14,'sine',38,.09);if(step===4||step===12)tone(205,.085,'triangle',108,.05);if(step===7||step===15)tone(155,.07,'triangle',82,.025);if(step%2===1)shaker(step%4===1?.018:.012);if(bass)tone(bass,.16,'triangle',bass*.96,.045);if(lead)tone(lead,.19,'sawtooth',lead*.985,.022);musicStep++}
+function music(dt){if(mute||!ac||!['fly','boss'].includes(state))return;mt-=dt;const beat=60/(state==='boss'?116:112)/4;while(mt<=0){playParaBeat();mt+=beat}}
 
 const TALK={
 intro:[['nar','Ananindeua, numa tarde tranquila. Pantoja só queria terminar o açaí e tirar um cochilo.'],['mol','ATENÇÃO! Eu, Presidente Molusco, vou confiscar todo o açaí da região e trocar por mingau sem açúcar!'],['pas','PANTOJA! A cidade precisa de você. O Molusco contratou um sujeito com um topete que desafia a gravidade!'],['her','E como vou chegar até Belém?'],['bls','Pela bênção do Pastor Tupirani, suas orelhas vão bater tão rápido que vão te erguer do chão!'],['her','Minhas orelhas? Isso vai ser uma viagem e tanto.'],['pas','Toque em qualquer lugar para bater as orelhas e subir. Toque nos alvos cor-de-rosa para dar um tapa. E não bata no próprio ônibus!']],
@@ -47,7 +41,7 @@ const NAME={nar:'',mol:'Presidente Molusco',pas:'Pastor Tupirani',bls:'Pastor Tu
 
 let state='menu',t=0,stamp=0,lines,li,chars,after,stage='fly',p,things,shots,fx,pops,prog,spawn,hp,inv,meter,mode,modeT,boss,cool,shake=0,iris=0,parries,hits,beam=0,clock=0,ammo=0,fireCd=0,bossOutro=0,pausedFrom='';
 const go=s=>{state=s;stamp=t;iris=.6;pausedFrom=''};
-function pauseGame(){if(state==='fly'||state==='boss'){pausedFrom=state;state='paused';stamp=t;if(!bossTheme.paused)bossTheme.pause()}}
+function pauseGame(){if(state==='fly'||state==='boss'){pausedFrom=state;state='paused';stamp=t;/* a trilha procedural para ao entrar em pausa */}}
 function resumeGame(){if(state==='paused'){state=pausedFrom||stage;pausedFrom='';stamp=t}}
 function talk(k,n){lines=TALK[k];li=0;chars=0;after=n;go('talk')}
 function reset(s){stage=s;p={x:78,y:H*.45,v:0};things=[];shots=[];fx=[];pops=[];hp=4;inv=0;meter=0;mode='';modeT=0;cool=0;fireCd=0;beam=0;spawn=1;go('ready')}
@@ -59,24 +53,24 @@ const BIRD_GRAVITY=920,BIRD_FLAP_VELOCITY=-340;
 function flap(){flapT=t;p.v=BIRD_FLAP_VELOCITY;tone(180,.1,'sine',520,.09);fx.push({x:p.x-24,y:p.y+22,vx:-90,vy:50,l:.35,col:CR,r:9});
  if(stage==='fly')for(const o of things)if(o.pink&&!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<o.r+48){o.dead=true;parries++;meter=Math.min(1,meter+.25);inv=Math.max(inv,.35);boom(o.x,o.y,PINK,16);say('TAPA!',o.x,o.y,PINK);tone(660,.18,'square',1500,.08);break}}
 function updateBirdFlight(dt){p.v+=BIRD_GRAVITY*dt;p.y+=p.v*dt;if(p.y>H-80){p.y=H-80;p.v=0;hurt()}if(p.y<40){p.y=40;p.v=0;hurt()}}
-function fireBoss(){if(state!=='boss'||fireCd>0)return;if(ammo<=0){say('SEM CARGAS! PEGUE JAMBU!',W/2,H*.25,RED);tone(130,.12,'triangle',80,.06);return}ammo--;fireCd=.24;shots.push({x:p.x+48,y:p.y,vy:0,l:1.1,damage:4});tone(520,.08,'sine',880,.055);boom(p.x+42,p.y,'#b6e34a',3)}
+function fireShot(){if(!['fly','boss'].includes(state)||fireCd>0)return;if(ammo<=0){say('SEM CARGAS! PEGUE JAMBU!',W/2,H*.25,RED);tone(130,.12,'triangle',80,.06);return}ammo--;fireCd=.24;shots.push({x:p.x+48,y:p.y,vy:0,l:1.1,damage:4});tone(520,.08,'sine',880,.055);boom(p.x+42,p.y,'#b6e34a',3)}
 function fartSound(){if(mute||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),f=ac.createBiquadFilter(),n=ac.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(105,n);o.frequency.exponentialRampToValueAtTime(34,n+.62);f.type='lowpass';f.frequency.setValueAtTime(380,n);f.frequency.exponentialRampToValueAtTime(95,n+.62);v.gain.setValueAtTime(.001,n);v.gain.linearRampToValueAtTime(.16,n+.045);v.gain.exponentialRampToValueAtTime(.001,n+.68);o.connect(f).connect(v).connect(ac.destination);o.start(n);o.stop(n+.7)}
 function superGo(){meter=0;beam=1.4;inv=Math.max(inv,1.6);say('TREMEDEIRA DE JAMBU!',W/2,H*.2,'#b6e34a');tone(80,1.4,'sawtooth',600,.08)}
 function hurt(){if(inv>0)return;hp--;hits++;inv=1.3;shake=.35;say(['AI!','ÉGUA!','PAI D’ÉGUA NÃO!'][hits%3],p.x+30,p.y-40,RED);tone(200,.35,'sawtooth',45,.1);if(hp<=0)go('dead')}
 function press(x,y){
- ac=ac||window.AudioContext&&new AudioContext();ac&&ac.resume();if(bossTheme.networkState===HTMLMediaElement.NETWORK_EMPTY)bossTheme.load();
+ ac=ac||(window.AudioContext&&new AudioContext());if(ac)ac.resume();
  if(state==='paused'){resumeGame();return}
  if((state==='fly'||state==='boss')&&Math.hypot(x-(W-82),y-68)<19){pauseGame();return}
  const wait=t-stamp;
  if(state==='menu')talk('intro',startFly);
  else if(state==='talk'){if(wait<.25)return;const s=lines[li][1];if(chars<s.length)chars=s.length;else if(++li>=lines.length)after();else{chars=0;stamp=t;tone(330,.06)}}
  else if(state==='ready'){if(wait<.4)return;state=stage;flap()}
- else if(state==='fly'){flap()}
- else if(state==='boss'){if(ammo>0&&Math.hypot(x-(W-58),y-(H-138))<44)fireBoss();else flap()}
+ else if(state==='fly'){if(ammo>0&&Math.hypot(x-(W-58),y-(H-138))<44)fireShot();else flap()}
+ else if(state==='boss'){if(ammo>0&&Math.hypot(x-(W-58),y-(H-138))<44)fireShot();else flap()}
  else if(state==='dead'){if(wait>.8)stage==='fly'?startFly():startBoss()}
  else if(state==='win'&&wait>1.2)go('menu')}
 c.addEventListener('pointerdown',e=>{e.preventDefault();const r=c.getBoundingClientRect();press((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)});
-addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();if(state==='paused')resumeGame();else pauseGame();return}if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();press(0,H/2)}if(e.code==='KeyF'||e.code==='Enter'){e.preventDefault();fireBoss()}if(e.code==='KeyX'&&meter>=1&&state==='fly')superGo();if(e.code==='KeyM')mute=!mute});
+addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();if(state==='paused')resumeGame();else pauseGame();return}if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();press(0,H/2)}if(e.code==='KeyF'||e.code==='Enter'){e.preventDefault();fireShot()}if(e.code==='KeyX'&&meter>=1&&state==='fly')superGo();if(e.code==='KeyM')mute=!mute});
 
 const add=o=>things.push(Object.assign({vx:0,vy:0,a:0,r:16},o));
 function flySpawn(){const k=Math.random(),n=Math.floor(prog*40);
@@ -99,6 +93,8 @@ function update(dt){
  if(mode&&(modeT-=dt)<0){mode='';inv=1.2;say('PASSOU O EFEITO',W/2,120,CR)}
  if(state==='fly'){
   prog+=dt/40;spawn-=dt;if(spawn<=0&&prog<.95)flySpawn();
+  for(const s of shots){s.x+=470*dt;s.y+=s.vy*dt;s.l-=dt;const target=things.find(o=>!o.dead&&(o.k==='bird'||o.k==='mango')&&Math.hypot(o.x-s.x,o.y-s.y)<o.r+9);if(target){target.dead=true;s.dead=true;boom(target.x,target.y,'#b6e34a',9);say(target.k==='bird'?'PÁSSARO!':'MANGA!',target.x,target.y,'#b6e34a')}}
+  shots=shots.filter(s=>!s.dead&&s.l>0&&s.x<W+20);
   if(prog>=1){talk('mid',startBoss);return}
  }else{
   const b=boss;b.t+=dt;b.flash-=dt;b.cd-=dt;b.pickupCd-=dt;const ph=b.hp>b.max/2?1:2;
@@ -285,8 +281,9 @@ function draw(){
   for(let i=0;i<4;i++){g.save();g.translate(26+i*27,H-24);el(0,0,11,13,i<hp?'#7b2a80':'#7a6b60');el(3,-13,7,3,'#5d7f3a',-.5,2);g.restore()}
   txt('JAMBU',W-65,H-63,10,CR,'Trebuchet MS',false);g.fillStyle='#2b2018';g.fillRect(W-112,H-53,94,7);g.fillStyle='#b6e34a';g.fillRect(W-112,H-53,94*meter,7);
   if(stage==='fly'){box(70,20,210,14,7,CR);if(prog>.02){g.fillStyle=RED;g.beginPath();g.roundRect(73,23,204*Math.min(1,prog),8,4);g.fill()}txt('Ananindeua',98,48,14,CR,'Trebuchet MS');txt('Belém',260,48,14,CR,'Trebuchet MS')}
-  else{box(70,20,210,16,8,CR);g.fillStyle=RED;g.beginPath();g.roundRect(73,23,Math.max(0,204*boss.hp/boss.max),10,5);g.fill();txt('ALEX PUNHETAS',175,50,13);txt('CARGAS: '+ammo,W/2,76,15,'#b6e34a','Trebuchet MS',false);if(state==='boss'&&ammo>0){el(W-58,H-138,39,39,'#b6e34a',0,4);txt('ATIRAR',W-58,H-138,12,INK,'Trebuchet MS',false)}}
-  if(state==='ready'){card(H*.6,124);txt(stage==='fly'?'BATE AS ORELHAS!':'PREPARE O RAIO DE JAMBU!',W/2,H*.6+34,20,RED);txt(stage==='fly'?'toque / espaço / W / ↑ = voar':'F / Enter = disparar  •  toque no botão RAIO',W/2,H*.6+68,17,INK,'Trebuchet MS',false);txt(stage==='fly'?'toque perto do ROSA = tapa':'toque fora do RAIO = bater asas',W/2,H*.6+95,17,INK,'Trebuchet MS',false)}
+  else{box(70,20,210,16,8,CR);g.fillStyle=RED;g.beginPath();g.roundRect(73,23,Math.max(0,204*boss.hp/boss.max),10,5);g.fill();txt('ALEX PUNHETAS',175,50,13);txt('CARGAS: '+ammo,W/2,76,15,'#b6e34a','Trebuchet MS',false)}
+  if((state==='fly'||state==='boss')&&ammo>0){txt('CARGAS: '+ammo,W-62,H-190,12,'#b6e34a','Trebuchet MS',false);el(W-58,H-138,39,39,'#b6e34a',0,4);txt('ATIRAR',W-58,H-138,12,INK,'Trebuchet MS',false)}
+  if(state==='ready'){card(H*.6,124);txt(stage==='fly'?'BATE AS ORELHAS!':'PREPARE O RAIO DE JAMBU!',W/2,H*.6+34,20,RED);txt(stage==='fly'?'toque / espaço / W / ↑ = voar':'F / Enter = disparar  •  toque no botão RAIO',W/2,H*.6+68,17,INK,'Trebuchet MS',false);txt(stage==='fly'?'toque rosa = tapa • F / Enter = tiro':'toque fora do ATIRAR = bater asas',W/2,H*.6+95,17,INK,'Trebuchet MS',false)}
   if(state==='dead'){g.fillStyle='#1c120ccc';g.fillRect(0,0,W,H);card(H*.16,H*.6);txt('LEVOU O FARELO!',W/2,H*.16+44,28,RED);stage==='boss'?baron(W/2,H*.42,1.1):molusco(W/2,H*.42,1.6);txt(stage==='boss'?'"Vai limpar essa boca!"':'"O açaí é meu, parente!"',W/2,H*.62,22,INK,'Trebuchet MS',false);txt('toca pra tentar de novo',W/2,H*.7,19,TEAL,'Trebuchet MS',false)}
  }
  if(state==='paused'){g.fillStyle='#1c120cdd';g.fillRect(0,0,W,H);card(H*.31,156);txt('PAUSADO',W/2,H*.31+38,32,RED);txt('toque para continuar',W/2,H*.31+82,20,INK,'Trebuchet MS',false);txt('P ou Esc também retoma',W/2,H*.31+116,16,TEAL,'Trebuchet MS',false)}
