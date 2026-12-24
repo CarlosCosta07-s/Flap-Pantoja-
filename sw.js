@@ -1,4 +1,4 @@
-const CACHE = 'flap-pantoja-v12';
+const CACHE = 'flap-pantoja-v13';
 const FILES = [
   './', './index.html',
   './game-1.js', './game-2.js', './game-3.js',
