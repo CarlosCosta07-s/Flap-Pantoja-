@@ -1,16 +1,20 @@
 {
-  "name": "Flap Pantoja — O Topete Contra-Ataca",
+  "id": "./index.html",
+  "name": "Flap Pantoja",
   "short_name": "Flap Pantoja",
-  "description": "Uma aventura arcade de humor paraense entre Ananindeua e Belém.",
+  "description": "Uma aventura arcade paraense entre Ananindeua e Belém.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#120c08",
   "theme_color": "#120c08",
+  "prefer_related_applications": false,
+  "categories": ["games", "entertainment"],
   "icons": [
     { "src": "./app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
