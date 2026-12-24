@@ -1,6 +1,9 @@
-const CACHE = 'flap-pantoja-v11';
+const CACHE = 'flap-pantoja-v12';
 const FILES = [
-  './', './index.html', './manifest.webmanifest', './icon.svg', './app-icon.png'
+  './', './index.html',
+  './game-1.js', './game-2.js', './game-3.js',
+  './game-4.js', './game-5.js', './game-6.js',
+  './manifest.webmanifest', './icon.svg', './app-icon.png'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
