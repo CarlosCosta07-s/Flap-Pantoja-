@@ -1,6 +1,6 @@
 # Flap Pantoja — O Topete Contra-Ataca
 
-Uma aventura arcade de humor paraense. Pantoja sai de Ananindeua em direção a Belém para impedir o plano absurdo do Presidente Molusco e enfrentar Alex Pancadas, o Barão do Topete.
+Uma aventura arcade de humor paraense. Pantoja sai de Ananindeua em direção a Belém para impedir o plano absurdo do Presidente Molusco e enfrentar Alex Punhetas, o Barão da Punhetas.
 
 ## Estado desta versão
 
@@ -19,7 +19,7 @@ Ainda não são pacotes nativos de loja: não há APK Android nem IPA iOS nesta 
 
 ## História e personagens
 
-O Presidente Molusco quer confiscar o açaí e substituí-lo por mingau sem açúcar. O Pastor Trovão orienta Pantoja na travessia até Belém. No Ver-o-Peso, o Barão do Topete revela sua identidade: Alex Pancadas, fiscal de franja e inimigo declarado dos pentes. Seus ataques são feitos de espuma e tufos de cabelo. A derrota termina com uma explosão exagerada e um efeito cômico de peido.
+O Presidente Molusco quer confiscar o açaí e substituí-lo por mingau sem açúcar. O Pastor Trovão orienta Pantoja na travessia até Belém. No Ver-o-Peso, o Barão da Punhetas revela sua identidade: Alex Punhetas, fiscal de franja e inimigo declarado dos pentes. Seus ataques são feitos de espuma e tufos de cabelo. A derrota termina com uma explosão exagerada e um efeito cômico de peido.
 
 ## Música e efeitos
 
