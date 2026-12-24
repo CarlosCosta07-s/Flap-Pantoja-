@@ -55,8 +55,10 @@ const startFly=()=>{prog=0;parries=hits=clock=0;ammo=0;reset('fly')};
 const startBoss=()=>{ammo=Math.max(ammo,6);reset('boss');boss={x:W+200,y:H-250,hp:48,max:48,ph:1,cd:1.8,pickupCd:1.2,t:0,flash:0,n:0}};
 function say(s,x,y,col=GOLD){pops.push({s,x,y,col,l:.9})}
 function boom(x,y,col,n=10){for(let i=0;i<n;i++)fx.push({x,y,vx:(Math.random()-.5)*320,vy:(Math.random()-.7)*320,l:.6,col,r:3+Math.random()*5})}
-function flap(){flapT=t;const inv_=mode==='mani'?-1:1;p.v=-340*inv_;tone(180,.1,'sine',520,.09);fx.push({x:p.x-24,y:p.y+22*inv_,vx:-90,vy:50*inv_,l:.35,col:CR,r:9});
- if(stage==='fly')for(const o of things)if(o.pink&&!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<o.r+48){o.dead=true;parries++;meter=Math.min(1,meter+.25);inv=Math.max(inv,.35);p.v=-400*inv_;boom(o.x,o.y,PINK,16);say('TAPA!',o.x,o.y,PINK);tone(660,.18,'square',1500,.08);break}}
+const BIRD_GRAVITY=920,BIRD_FLAP_VELOCITY=-340;
+function flap(){flapT=t;p.v=BIRD_FLAP_VELOCITY;tone(180,.1,'sine',520,.09);fx.push({x:p.x-24,y:p.y+22,vx:-90,vy:50,l:.35,col:CR,r:9});
+ if(stage==='fly')for(const o of things)if(o.pink&&!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<o.r+48){o.dead=true;parries++;meter=Math.min(1,meter+.25);inv=Math.max(inv,.35);boom(o.x,o.y,PINK,16);say('TAPA!',o.x,o.y,PINK);tone(660,.18,'square',1500,.08);break}}
+function updateBirdFlight(dt){p.v+=BIRD_GRAVITY*dt;p.y+=p.v*dt;if(p.y>H-80){p.y=H-80;p.v=0;hurt()}if(p.y<40){p.y=40;p.v=0;hurt()}}
 function fireBoss(){if(state!=='boss'||fireCd>0)return;if(ammo<=0){say('SEM CARGAS! PEGUE JAMBU!',W/2,H*.25,RED);tone(130,.12,'triangle',80,.06);return}ammo--;fireCd=.24;shots.push({x:p.x+48,y:p.y,vy:0,l:1.1,damage:4});tone(520,.08,'sine',880,.055);boom(p.x+42,p.y,'#b6e34a',3)}
 function fartSound(){if(mute||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),f=ac.createBiquadFilter(),n=ac.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(105,n);o.frequency.exponentialRampToValueAtTime(34,n+.62);f.type='lowpass';f.frequency.setValueAtTime(380,n);f.frequency.exponentialRampToValueAtTime(95,n+.62);v.gain.setValueAtTime(.001,n);v.gain.linearRampToValueAtTime(.16,n+.045);v.gain.exponentialRampToValueAtTime(.001,n+.68);o.connect(f).connect(v).connect(ac.destination);o.start(n);o.stop(n+.7)}
 function superGo(){meter=0;beam=1.4;inv=Math.max(inv,1.6);say('TREMEDEIRA DE JAMBU!',W/2,H*.2,'#b6e34a');tone(80,1.4,'sawtooth',600,.08)}
@@ -72,7 +74,7 @@ function press(x,y){
  else if(state==='talk'){if(wait<.25)return;const s=lines[li][1];if(chars<s.length)chars=s.length;else if(++li>=lines.length)after();else{chars=0;stamp=t;tone(330,.06)}}
  else if(state==='ready'){if(wait<.4)return;state=stage;flap()}
  else if(state==='fly'){if(meter>=1&&Math.hypot(x-(W-48),y-(H-58))<42)superGo();else flap()}
- else if(state==='boss'){if(x>W-112&&y>H-190&&y<H-88)fireBoss();else flap()}
+ else if(state==='boss'){if(Math.hypot(x-(W-58),y-(H-138))<44)fireBoss();else flap()}
  else if(state==='dead'){if(wait>.8)stage==='fly'?startFly():startBoss()}
  else if(state==='win'&&wait>1.2)go('menu')}
 c.addEventListener('pointerdown',e=>{e.preventDefault();const r=c.getBoundingClientRect();press((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)});
@@ -95,8 +97,7 @@ function update(dt){
  if(state==='bossExplode'){bossOutro-=dt;if(bossOutro<=0)talk('end',()=>go('win'));return}
  music(dt);if(state!=='fly'&&state!=='boss')return;
  clock+=dt;inv-=dt;cool-=dt;fireCd-=dt;beam-=dt;
- const gv=mode==='mani'?-1:1;p.v+=920*gv*dt;p.y+=p.v*dt;
- if(p.y>H-80){p.y=H-80;p.v=-320;gv>0&&hurt()}if(p.y<40){p.y=40;p.v=gv<0?320:0;gv<0&&hurt()}
+ updateBirdFlight(dt);
  if(mode&&(modeT-=dt)<0){mode='';inv=1.2;say('PASSOU O EFEITO',W/2,120,CR)}
  if(state==='fly'){
   prog+=dt/40;spawn-=dt;if(spawn<=0&&prog<.95)flySpawn();
@@ -126,7 +127,7 @@ function update(dt){
   if(o.k==='tree'){if(Math.abs(o.x-p.x)<38&&(p.y-16<o.y-o.gap/2||p.y+18>o.y+o.gap/2)){if(mode==='big'){o.dead=true;boom(o.x,p.y,'#5d7f3a',30);say('CRÁS!',o.x,p.y)}else hurt()}continue}
   if(Math.hypot(o.x-p.x,o.y-p.y)<o.r+(mode==='big'?38:20)){
    if(o.k==='jambu'){o.dead=true;ammo=Math.min(18,ammo+4);say('+4 CARGAS',o.x,o.y,'#b6e34a');tone(740,.12,'sine',1120,.07)}
-   else if(o.k==='mani'||o.k==='big'){mode=o.k;modeT=7;inv=1.2;o.dead=true;p.v=0;say(o.k==='mani'?'MANIÇOBA! TUDO AO CONTRÁRIO':'AÇAÍ TURBO! AMASSA TUDO',W/2,120);tone(440,.5,'square',1200)}
+   else if(o.k==='mani'||o.k==='big'){mode=o.k;modeT=7;inv=1.2;o.dead=true;say(o.k==='mani'?'MANIÇOBA! VISÃO DO AVESSO':'AÇAÍ TURBO! AMASSA TUDO',W/2,120);tone(440,.5,'square',1200)}
    else if(mode==='big'){o.dead=true;boom(o.x,o.y,GOLD)}else{hurt();o.dead=true}}}
  things=things.filter(o=>!o.dead&&o.x>-70&&o.x<W+120&&o.y<H+50&&o.y>-420);
 }
