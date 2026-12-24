@@ -1,4 +1,4 @@
-const CACHE = 'flap-pantoja-v09';
+const CACHE = 'flap-pantoja-v10';
 const FILES = [
   './', './index.html', './manifest.webmanifest', './icon.svg', './app-icon.png'
 ];
