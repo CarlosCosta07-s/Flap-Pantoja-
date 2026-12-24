@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Flap Pantoja</title>
+<meta name="description" content="Flap Pantoja: um jogo arcade paraense. Voe batendo as orelhas, dê tapas nos alvos rosas, gerencie munição e enfrente o chefe.">
+<meta name="theme-color" content="#120c08">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Flap Pantoja">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./app-icon.png">
+<meta name="claude:search" content="Jogo de celular com visual de desenho animado antigo. Pantoja voa batendo os braços, dá tapa em coisas cor-de-rosa, solta um raio de jambu e enfrenta um chefe em três fases entre Ananindeua e Belém.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Chewy&display=swap">
+<style>
+/* layout: cinema antigo, um canvas 360 de largura centrado; visual único */
+/* IDENTIDADE VISUAL FIXA: não alterar personagens, chefes, cenários, paleta ou traço. */
+:root{--bg:#120c08;--fg:#f4e4bc;color-scheme:dark}
+html,body{width:100%;height:100%;height:100dvh;margin:0;background:var(--bg);color:var(--fg);overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{display:flex;justify-content:center;align-items:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+canvas{display:block;max-width:100vw;max-height:100dvh;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:14px}
+</style>
+<canvas id="c" aria-label="Flap Pantoja. Toque para voar."></canvas>
+<script src="./game-1.js"></script>
+<script src="./game-2.js"></script>
+<script src="./game-3.js"></script>
+<script src="./game-4.js"></script>
+<script src="./game-5.js"></script>
+<script src="./game-6.js"></script>
+</html>
