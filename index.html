@@ -28,7 +28,8 @@ let flapT=-9,throwT=-9,mood_='';
 let ac,mute=false,mt=0,note=0;
 function tone(f,d,type='square',to,vol=.05){if(mute||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);v.gain.setValueAtTime(vol,n);v.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(v).connect(ac.destination);o.start(n);o.stop(n+d)}
 const BASS=[98,147,123,147,110,165,139,165],MEL=[392,0,494,587,0,523,440,0,370,440,0,523,494,0,392,0];
-const BOSS_THEME_TITLE='Você Não Sabe o Que Pode Fazer Um Negro';
+const BOSS_THEME_TITLE='Vieram Três Pra Bater No Negro';
+const BOSS_THEME_CHORUS='Você não sabe o que pode fazer o negro';
 const bossTheme=new Audio('assets/audio/boss-theme.ogg');bossTheme.loop=true;bossTheme.volume=.42;bossTheme.preload='none';let bossThemeReady=false;
 bossTheme.addEventListener('canplay',()=>bossThemeReady=true);bossTheme.addEventListener('error',()=>bossThemeReady=false);
 function music(dt){
@@ -113,13 +114,14 @@ function update(dt){
    if(ph===1){if(b.n%5===0){say('CHUVA DE TOPETES!',W/2,110,RED);for(let i=0;i<3;i++)add({k:'hair',x:35+i*62+Math.random()*25,y:-40-i*90,vy:230,r:18,pink:i===1});b.cd=2}
     else if(b.n%2){nap(a,185,b.n%3===0);b.cd=1.05}else{for(let i=-1;i<=1;i++)nap(a+i*.3,165,i===0);b.cd=1.45}}
    else{if(b.n%3===1){say('PAREDE DE ESPUMA!',W/2,110,RED);const gap=110+Math.random()*(H-330),safe=gap+40;for(let y=30;y<H-70;y+=38)if(Math.abs(y-safe)>88)add({k:'foam',x:W+20,y,vx:-150,pink:false,r:14});add({k:'foam',x:W+20,y:safe,vx:-150,pink:true,r:14});b.cd=2.7}
-    else if(b.n%3===2){for(let i=-2;i<=2;i++)nap(a+i*.3,170,i===0);b.cd=1.4}else{for(let i=0;i<4;i++)add({k:'hair',x:30+i*55+Math.random()*25,y:-40-i*75,vy:250,r:18,pink:i===2});b.cd=1.9}}
+    else if(b.n%3===2){for(let i=-2;i<=2;i++)nap(a+i*.3,170,i===0);b.cd=1.4}else{say('JATO DE ESPUMA!',W/2,110,RED);add({k:'foamjet',x:hx+40,y:Math.max(105,Math.min(H-120,p.y)),vx:0,vy:0,r:24,warn:.55});b.cd=2.2}}
    throwT=t;tone(140,.14,'triangle',320)}
   for(const s of shots){s.x+=470*dt;s.y+=s.vy*dt;s.l-=dt;if(onBaron(s.x,s.y,7)){s.dead=true;b.hp-=s.damage||4;b.flash=.08;boom(s.x,s.y,'#b6e34a',7)}}
   shots=shots.filter(s=>!s.dead&&s.l>0&&s.x<W+20);
   if(b.hp<=0){b.hp=0;boom(b.x,b.y,CR,110);boom(b.x,b.y,'#f08a43',75);say('PREEEEEEFT!',W/2,b.y-115,RED);fartSound();tone(300,1,'square',1400,.08);bossOutro=1.15;go('bossExplode');return}
  }
- for(const o of things){o.x+=o.vx*dt;o.y+=o.vy*dt;o.a+=dt*4;if(o.k==='bird')o.y=o.base+Math.sin(o.a*1.6)*45;if(o.dead)continue;
+ for(const o of things){if(o.k==='foamjet'&&o.warn>0){o.warn=Math.max(0,o.warn-dt);if(o.warn===0){o.vx=-205;tone(165,.18,'triangle',95,.045)}}o.x+=o.vx*dt;o.y+=o.vy*dt;o.a+=dt*4;if(o.k==='bird')o.y=o.base+Math.sin(o.a*1.6)*45;if(o.dead)continue;
+  if(o.k==='foamjet'){if(o.warn<=0&&Math.abs(o.x-p.x)<54&&Math.abs(o.y-p.y)<29)hurt();continue}
   if(beam>0&&o.k!=='tree'&&o.x>p.x&&Math.abs(o.y-p.y)<50&&o.k!=='mani'&&o.k!=='big'){o.dead=true;boom(o.x,o.y,'#b6e34a',6);continue}
   if(o.k==='tree'){if(Math.abs(o.x-p.x)<38&&(p.y-16<o.y-o.gap/2||p.y+18>o.y+o.gap/2)){if(mode==='big'){o.dead=true;boom(o.x,p.y,'#5d7f3a',30);say('CRÁS!',o.x,p.y)}else hurt()}continue}
   if(Math.hypot(o.x-p.x,o.y-p.y)<o.r+(mode==='big'?38:20)){
@@ -258,6 +260,7 @@ function thing(o){const{x,y}=o,col=o.pink?PINK:null;
  g.save();g.translate(x,y);
  if(o.k==='mango'){g.rotate(Math.sin(o.a)*.4);el(0,0,14,17,col||GOLD,.4);el(5,-17,8,4,'#5d7f3a',-.5,2);eye(-5,-2,5);eye(5,-2,5);hose(-5,9,0,6,5,9,2.5)}
  else if(o.k==='bird'){const w=Math.sin(o.a*5)*14;el(8,-6+w/2,18,7,'#3a3a40',-.4-w/30);el(0,0,19,15,col||'#2b2b30');el(-17,-9,10,10,col||'#8d8178');g.beginPath();g.moveTo(-25,-10);g.lineTo(-40,-3);g.lineTo(-23,-3);g.closePath();ink(GOLD,2);eye(-19,-12,5)}
+ else if(o.k==='foamjet'){if(o.warn>0){el(0,0,30,15,'#f0c45b',0,2);txt('!',0,-1,16,INK,'Trebuchet MS',false)}else{g.beginPath();g.moveTo(-44,-10);g.quadraticCurveTo(-5,-22,43,-9);g.lineTo(43,9);g.quadraticCurveTo(-5,22,-44,10);g.closePath();ink('#fffaf0',2.5);el(-27,-3,7,4,'#d7f2f4',0,1);el(-5,5,6,4,'#d7f2f4',0,1);el(22,-4,5,4,'#d7f2f4',0,1);for(let i=0;i<3;i++)el(-34+i*24,Math.sin(o.a*8+i)*8,2.5,2.5,'#bfe8ec',0,1)}}
  else if(o.k==='foam'){g.rotate(o.a);el(-5,2,13,10,col||'#fffaf0',-.3,2);el(7,-2,9,8,'#fffaf0',.2,1.5);el(-2,-4,4,3,'#bfe8ec',0,1)}
  else if(o.k==='hair'){g.rotate(Math.sin(o.a*2)*.25);path([-18,9,-20,-8,-5,-18,4,-10,17,-16,20,2,9,15,-5,13,-18,9],col?'#4b2c25':'#17100d',2.5);for(let i=-1;i<=1;i++)hose(i*7,7,i*8,-1,i*5,-10,1.5)}
  else if(o.k==='jambu'){g.rotate(Math.sin(o.a)*.25);el(0,0,13,12,'#b6e34a',0,2);path([-4,-7,0,-19,10,-16,6,-5,-4,-7],'#3f7f42',1.5);txt('+4',0,1,10,INK,'Trebuchet MS',false)}
