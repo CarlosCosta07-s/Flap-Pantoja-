@@ -1,55 +1,44 @@
-# Flap Pantoja — O Topete Contra-Ataca
+# Flap Pantoja
 
-Uma aventura arcade de humor paraense. Pantoja sai de Ananindeua em direção a Belém para impedir o plano absurdo do Presidente Molusco e enfrentar Alex Punhetas, o Barão da Punhetas.
-
-## Estado desta versão
-
-Esta é uma versão web/PWA experimental baseada no HTML enviado para revisão. O jogo foi preparado para telas de computador, Android e iPhone. A mesma aplicação abre no navegador e pode ser instalada como atalho de tela inicial quando publicada em HTTPS.
-
-Ainda não são pacotes nativos de loja: não há APK Android nem IPA iOS nesta entrega. Para instalação no celular, publique primeiro o conteúdo deste repositório com GitHub Pages ou outro host HTTPS.
+Um jogo arcade paraense ambientado entre Ananindeua e Belém. A identidade visual do jogo é fixa: personagens, chefes, cenários, traço, paleta e enquadramento devem ser preservados nas próximas atualizações. Novas funcionalidades devem ser acrescentadas sem redesenhar a arte existente.
 
 ## Como jogar
 
-- **Computador:** `Espaço`, `W`, `↑` ou clique para bater as orelhas; `F` ou `Enter` dispara em qualquer fase quando há cargas; `P` ou `Esc` pausa/retoma; `M` ativa/desativa a música e os efeitos.
-- **Celular:** toque em qualquer lugar para voar. O botão **ATIRAR** aparece em qualquer fase enquanto houver munição; o botão **Ⅱ** pausa e retoma.
-- Na primeira fase, toque perto dos alvos cor-de-rosa para dar tapas.
-- Colete folhas de jambu para receber quatro cargas. Os disparos são manuais e podem atingir pássaros e mangas durante as fases, além do chefe; não existe disparo automático.
-- O botão **ATIRAR** só aparece quando há munição; sem cargas, ele desaparece e os toques continuam fazendo Pantoja voar. A movimentação permanece idêntica à do Flappy Bird: gravidade contínua e impulso para cima a cada toque. Pantoja usa as orelhas como hélices graças à bênção do Pastor Tupirani; não usa asas nem controla a direção horizontal. O medidor de jambu é apenas um indicador visual, não um botão.
-- `X` ativa a Tremedeira de Jambu na fase de voo quando a barra estiver cheia.
+- **Voar:** toque/clique em qualquer lugar fora dos controles, ou use `Espaço`.
+- **Tapa:** encoste nos alvos cor-de-rosa; a área de acerto é intencionalmente generosa.
+- **ATIRAR:** use o botão na tela ou `F` / `Enter`. Cada disparo gasta uma unidade de munição.
+- **Tremedeira de Jambu:** `X` quando a barra de jambu estiver cheia.
+- **Pausar / retomar:** botão `Ⅱ` na tela. O controle de som fica no canto superior direito.
 
-## História e personagens
+A movimentação principal continua no estilo Flappy Bird: o toque dá impulso para cima e a gravidade puxa Pantoja para baixo. A bênção do Pastor Júnior Trovão permite que ele voe batendo as orelhas.
 
-O Presidente Molusco quer confiscar o açaí e substituí-lo por mingau sem açúcar. O Pastor Tupirani abençoa Pantoja no início da aventura, concedendo o poder de voar com as orelhas. No Ver-o-Peso, o Barão da Punhetas revela sua identidade: Alex Punhetas, fiscal de franja e inimigo declarado dos pentes. Seus ataques incluem bolas e paredes de espuma, tufos de cabelo e um jato cartunesco de espuma branca, com aviso visual antes do disparo. A derrota termina com uma explosão exagerada e um efeito cômico de peido.
+## Gerenciamento de munição
 
-## Música e efeitos
+Na fase de percurso, cinco caixas aparecem em momentos diferentes. Cada caixa recuperada acrescenta até três unidades, respeitando o limite de doze. A munição não é reposta automaticamente durante o percurso: é preciso escolher quando disparar e quando guardar recursos.
 
-A trilha de fundo é gerada pelo próprio jogo com Web Audio e toca durante as fases e a luta contra o chefe. A composição é original e instrumental, com batida inspirada em elementos do carimbó, da guitarrada e do tecnobrega: percussão eletrônica, baixo sincopado e frase melódica sintetizada. Não depende de faixas externas.
+Na luta contra o chefe, caixas de munição voltam a aparecer periodicamente sem limite total de reposições. Isso mantém a luta jogável sem remover a necessidade de administrar os disparos.
 
-Os efeitos atuais são gerados pelo próprio jogo com Web Audio, incluindo o som cômico da explosão final. Não foram incorporados arquivos de som aleatórios sem licença.
+## Música
 
-## Instalação PWA
+A trilha das fases e a vinheta de transição são instrumentais originais, sintetizadas com Web Audio. O jogo não depende de arquivos externos de música.
 
-### Android
+## Web e celular (PWA)
 
-Abra a URL HTTPS no Chrome e use **Instalar app** ou **Adicionar à tela inicial** no menu do navegador.
+O mesmo projeto funciona em navegadores modernos de computador e celular. O `manifest.webmanifest` descreve a instalação e o `sw.js` mantém os arquivos principais em cache para abrir novamente sem conexão depois da primeira visita bem-sucedida.
 
-### iPhone
+- **Android:** abra o site publicado em HTTPS no Chrome e use **Instalar app** ou **Adicionar à tela inicial**.
+- **iPhone:** abra o site em HTTPS no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+- **PC:** abra o site em um navegador moderno. O controle principal também funciona com teclado e mouse.
 
-Abra a URL HTTPS no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+A instalação como PWA não cria, por si só, pacotes nativos de loja: APK e IPA são entregas separadas. O service worker exige HTTPS (ou `localhost`) e não funciona ao abrir o HTML diretamente como `file://`.
 
-### Web/PC
+## Publicação web
 
-Abra `index.html` em um navegador moderno para testar localmente. Para instalar como PWA e usar o cache offline, sirva o projeto por HTTPS ou por `localhost`.
+O repositório está preparado para hospedagem estática. Para gerar o endereço público com GitHub Pages, habilite Pages em **Settings → Pages**, selecionando a branch `main` e a pasta `/ (root)`. O site será publicado na URL do projeto quando o GitHub concluir a publicação.
 
 ## Arquivos
 
-- `index.html` — jogo e lógica principal.
-- `manifest.webmanifest` — metadados de instalação PWA.
-- `sw.js` — cache offline básico.
-- `icon.svg` e `app-icon.png` — ícones.
-- A música é sintetizada em `index.html`; não precisa baixar faixas externas.
-
-## Observações
-
-- A interface usa fontes locais de sistema (Georgia e Trebuchet MS), sem depender de baixar fontes externas.
-- Esta entrega é um protótipo; desempenho, acessibilidade e comportamento em diferentes modelos de celular ainda precisam de testes em aparelhos reais.
+- `index.html` — jogo, arte e lógica principal.
+- `manifest.webmanifest` — metadados da instalação PWA.
+- `sw.js` — cache offline e atualização da versão em cache.
+- `icon.svg` e `app-icon.png` — ícones do aplicativo.
