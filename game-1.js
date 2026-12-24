@@ -17,6 +17,9 @@ const NAME={nar:'',mol:'Presidente Molusco',pas:'Pastor Júnior Trovão',her:'Pa
 
 let state='menu',t=0,stamp=0,lines,li,chars,after,stage='fly',p,things,shots,fx,pops,prog,spawn,hp,inv,meter,mode,modeT,boss,cool,shake=0,iris=0,parries,hits,beam=0,clock=0,ammo=0,ammoPickupsLeft=0,ammoSpawnTimer=0,bossAmmoTimer=0;
 const go=s=>{state=s;stamp=t;iris=.6};
+let pausedFrom='';
+function pauseGame(){if(state==='fly'||state==='boss'){pausedFrom=state;state='paused'}}
+function resumeGame(){if(state==='paused'){state=pausedFrom||stage;pausedFrom=''}}
 function talk(k,n){lines=TALK[k];li=0;chars=0;after=n;go('talk')}
 function reset(s){stage=s;p={x:78,y:H*.45,v:0};things=[];shots=[];fx=[];pops=[];hp=4;inv=0;meter=0;mode='';modeT=0;cool=0;beam=0;spawn=1;ammoPickupsLeft=s==='fly'?5:0;ammoSpawnTimer=2.8;bossAmmoTimer=4.8;go('ready')}
 const startFly=()=>{prog=0;parries=hits=clock=0;ammo=0;reset('fly')};
@@ -30,6 +33,8 @@ function fireShot(){if((state!=='fly'&&state!=='boss')||ammo<=0||cool>0)return;a
 function hurt(){if(inv>0)return;hp--;hits++;inv=1.3;shake=.35;say(['AI!','ÉGUA!','PAI D’ÉGUA NÃO!'][hits%3],p.x+30,p.y-40,RED);tone(200,.35,'sawtooth',45,.1);if(hp<=0)go('dead')}
 function press(x,y){
  ac=ac||window.AudioContext&&new AudioContext();ac&&ac.resume();
+ if(state==='paused'){resumeGame();return}
+ if((state==='fly'||state==='boss')&&Math.hypot(x-(W-82),y-68)<19){pauseGame();return}
  if(x>W-52&&y<52){mute=!mute;return}
  const wait=t-stamp;
  if(state==='menu')talk('intro',startFly);
@@ -39,5 +44,5 @@ function press(x,y){
  else if(state==='dead'){if(wait>.8)stage==='fly'?startFly():startBoss()}
  else if(state==='win'&&wait>1.2)go('menu')}
 c.addEventListener('pointerdown',e=>{e.preventDefault();const r=c.getBoundingClientRect();press((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)});
-addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Space'){e.preventDefault();press(0,H/2)}if(e.code==='KeyF'||e.code==='Enter'){e.preventDefault();fireShot()}if(e.code==='KeyX'&&meter>=1&&state===stage)superGo()});
+addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();if(state==='paused')resumeGame();else pauseGame();return}if(e.code==='Space'){e.preventDefault();press(0,H/2)}if(e.code==='KeyF'||e.code==='Enter'){e.preventDefault();fireShot()}if(e.code==='KeyX'&&meter>=1&&state===stage)superGo()});
 
