@@ -14,12 +14,12 @@ Ainda não são pacotes nativos de loja: não há APK Android nem IPA iOS nesta 
 - **Celular:** toque em qualquer lugar da tela para bater asas. O único botão de ação é **ATIRAR**, que aparece no chefe somente quando há munição; o botão **Ⅱ** pausa e retoma.
 - Na primeira fase, toque perto dos alvos cor-de-rosa para dar tapas.
 - Colete folhas de jambu para receber quatro cargas. O chefe exige disparos manuais; não existe disparo automático.
-- No chefe, o Raio de Jambu é o único ataque do jogador. O botão **ATIRAR** só aparece quando há munição; sem cargas, ele desaparece e os toques continuam fazendo Pantoja bater asas. A movimentação permanece idêntica à do Flappy Bird: gravidade contínua, impulso para cima a cada toque e nenhuma direção horizontal. O medidor de jambu é apenas um indicador visual, não um botão.
+- No chefe, o Raio de Jambu é o único ataque do jogador. O botão **ATIRAR** só aparece quando há munição; sem cargas, ele desaparece e os toques continuam fazendo Pantoja bater asas. A movimentação permanece idêntica à do Flappy Bird: gravidade contínua e impulso para cima a cada toque. Pantoja usa as orelhas como hélices graças à bênção do Pastor Tupirani; não usa asas nem controla a direção horizontal. O medidor de jambu é apenas um indicador visual, não um botão.
 - `X` ativa a Tremedeira de Jambu na fase de voo quando a barra estiver cheia.
 
 ## História e personagens
 
-O Presidente Molusco quer confiscar o açaí e substituí-lo por mingau sem açúcar. O Pastor Trovão orienta Pantoja na travessia até Belém. No Ver-o-Peso, o Barão da Punhetas revela sua identidade: Alex Punhetas, fiscal de franja e inimigo declarado dos pentes. Seus ataques incluem bolas e paredes de espuma, tufos de cabelo e um jato cartunesco de espuma branca, com aviso visual antes do disparo. A derrota termina com uma explosão exagerada e um efeito cômico de peido.
+O Presidente Molusco quer confiscar o açaí e substituí-lo por mingau sem açúcar. O Pastor Tupirani abençoa Pantoja no início da aventura, concedendo o poder de voar com as orelhas. No Ver-o-Peso, o Barão da Punhetas revela sua identidade: Alex Punhetas, fiscal de franja e inimigo declarado dos pentes. Seus ataques incluem bolas e paredes de espuma, tufos de cabelo e um jato cartunesco de espuma branca, com aviso visual antes do disparo. A derrota termina com uma explosão exagerada e um efeito cômico de peido.
 
 ## Música e efeitos
 
