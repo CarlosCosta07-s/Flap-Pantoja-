@@ -17,7 +17,7 @@ function draw(){
   if(stage==='fly'){box(70,20,210,14,7,CR);if(prog>.02){g.fillStyle=RED;g.beginPath();g.roundRect(73,23,204*Math.min(1,prog),8,4);g.fill()}txt('Ananindeua',98,48,14,CR,'Chewy');txt('Belém',260,48,14,CR,'Chewy')}
   else{box(70,20,210,16,8,CR);g.fillStyle=RED;g.beginPath();g.roundRect(73,23,Math.max(0,204*boss.hp/boss.max),10,5);g.fill();txt('BARÃO GUARDANAPO',175,50,13)}
   if(state==='ready'){card(H*.6,124);txt(stage==='fly'?'BATE AS ORELHAS!':'ALINHA E METE CHUMBO',W/2,H*.6+34,20,RED);txt('toque = voar  •  ATIRAR = gastar munição',W/2,H*.6+68,16,INK,'Chewy',false);txt('tapa pega de mais longe quando toca',W/2,H*.6+95,17,INK,'Chewy',false)}
-  if(state==='dead'){g.fillStyle='#1c120ccc';g.fillRect(0,0,W,H);card(H*.16,H*.6);txt('LEVOU O FARELO!',W/2,H*.16+44,28,RED);stage==='boss'?baron(W/2,H*.42,1.1):molusco(W/2,H*.42,1.6);txt(stage==='boss'?"Vai limpar essa boca!":"O açaí é meu, parente!",W/2,H*.62,22,INK,'Chewy',false);txt('toca pra tentar de novo',W/2,H*.7,19,TEAL,'Chewy',false)}
+  if(state==='dead'){g.fillStyle='#1c120ccc';g.fillRect(0,0,W,H);card(H*.16,H*.6);txt('LEVOU O FARELO!',W/2,H*.16+44,28,RED);stage==='boss'?baron(W/2,H*.42,1.1):molusco(W/2,H*.42,1.6);txt(stage==='boss'?'"Vai limpar essa boca!"':'"O açaí é meu, parente!"',W/2,H*.62,22,INK,'Chewy',false);txt('toca pra tentar de novo',W/2,H*.7,19,TEAL,'Chewy',false)}
  }
  fx.forEach(q=>el(q.x,q.y,q.r,q.r,q.col,0,2));pops.forEach(q=>txt(q.s,q.x,q.y,24,q.col));
  g.restore();
